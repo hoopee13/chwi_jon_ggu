@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>취향존중구역 🍅 광주</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tomato: #E8372A;
+    --tomato-dark: #C02820;
+    --tomato-light: #FF6B5E;
+    --green: #3A7D44;
+    --leaf: #4CAF50;
+    --cream: #FFF8F0;
+    --warm: #FFF0E0;
+    --yellow: #FFD966;
+    --orange: #FF8C42;
+    --text: #2A1A1A;
+    --muted: #8A6060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='14' r='8' fill='%23E8372A'/%3E%3Cellipse cx='12' cy='6' rx='5' ry='3' fill='%234CAF50'/%3E%3Ccircle cx='9' cy='13' r='1.5' fill='%23C02820' opacity='0.4'/%3E%3Ccircle cx='14' cy='15' r='1' fill='%23C02820' opacity='0.3'/%3E%3C/svg%3E") 12 12, auto;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── FLOATING TOMATOES ─── */
+  .float-tomatoes {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .ft {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp linear infinite;
+    opacity: 0.12;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.12; }
+    90% { opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #FFE5E0 0%, var(--cream) 70%);
+    z-index: -1;
+  }
+
+  /* Decorative big tomato behind title */
+  .big-tomato-deco {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at 35% 35%, var(--tomato-light), var(--tomato));
+    border-radius: 50%;
+    top: -100px;
+    right: -150px;
+    opacity: 0.08;
+    animation: slowSpin 20s linear infinite;
+  }
+  @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+  .tomato-mascot {
+    font-size: 5rem;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(232,55,42,0.3));
+    margin-bottom: 0.5rem;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--tomato);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 1rem;
+    border-radius: 99px;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Gaegu', cursive;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 700;
+    color: var(--tomato);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    animation: fadeDown 0.8s 0.1s ease both;
+    text-shadow: 4px 4px 0 var(--tomato-dark);
+  }
+
+  .hero-sub {
+    font-family: 'Gaegu', cursive;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 0.5rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 1.5rem auto;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .tag {
+    background: white;
+    border: 2px solid var(--tomato);
+    color: var(--tomato);
+    border-radius: 99px;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .tag:hover {
+    background: var(--tomato);
+    color: white;
+    transform: scale(1.05) rotate(-2deg);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--tomato);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 var(--tomato-dark), 0 8px 20px rgba(232,55,42,0.25);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 var(--tomato-dark), 0 12px 30px rgba(232,55,42,0.35);
+  }
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--tomato-dark);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--tomato);
+    border: 2.5px solid var(--tomato);
+    padding: 0.9rem 2rem;
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    background: var(--warm);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fadeDown 1s 1s ease both, scrollBounce 2s 2s ease-in-out infinite;
+    font-size: 1.5rem;
+    opacity: 0.5;
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Gaegu', cursive;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--tomato);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Gaegu', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── WAVY DIVIDER ─── */
+  .wave {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-top: -2px;
+  }
+  .wave svg { display: block; width: 100%; }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-section {
+    background: white;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tomato-circle {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle at 35% 35%, var(--tomato-light), var(--tomato));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    box-shadow: 0 20px 60px rgba(232,55,42,0.3);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 20px 60px rgba(232,55,42,0.3); }
+    50% { transform: scale(1.04); box-shadow: 0 30px 80px rgba(232,55,42,0.4); }
+  }
+
+  .about-text h3 {
+    font-family: 'Gaegu', cursive;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--tomato);
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 1rem;
+  }
+
+  .about-points {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .about-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  .point-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── ACTIVITIES SECTION ─── */
+  .activities-section {
+    background: var(--warm);
+  }
+
+  .activity-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .activity-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .activity-card:hover {
+    border-color: var(--tomato);
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 15px 40px rgba(232,55,42,0.15);
+  }
+
+  .activity-card:nth-child(even):hover {
+    transform: translateY(-8px) rotate(1deg);
+  }
+
+  .activity-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 80%, 100% { transform: rotate(0deg); }
+    85% { transform: rotate(-10deg); }
+    90% { transform: rotate(10deg); }
+    95% { transform: rotate(-5deg); }
+  }
+
+  .activity-card:nth-child(2) .activity-icon { animation-delay: 0.5s; }
+  .activity-card:nth-child(3) .activity-icon { animation-delay: 1s; }
+  .activity-card:nth-child(4) .activity-icon { animation-delay: 1.5s; }
+  .activity-card:nth-child(5) .activity-icon { animation-delay: 2s; }
+  .activity-card:nth-child(6) .activity-icon { animation-delay: 2.5s; }
+
+  .activity-card h4 {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .activity-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── BENEFITS SECTION ─── */
+  .benefits-section {
+    background: var(--tomato);
+    color: white;
+  }
+
+  .benefits-section .section-label { color: rgba(255,255,255,0.7); }
+  .benefits-section .section-title { color: white; }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .benefit-card:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-5px);
+  }
+
+  .benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .benefit-card h4 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .benefit-card p {
+    font-size: 0.88rem;
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+
+  /* ─── GALLERY SECTION ─── */
+  .gallery-section {
+    background: white;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 2px solid #FFE0D8;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.03);
+    border-color: var(--tomato);
+    box-shadow: 0 10px 30px rgba(232,55,42,0.2);
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+  }
+
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(232,55,42,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+
+  .overlay span {
+    font-family: 'Gaegu', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  /* Memory cards with emojis */
+  .gallery-emoji {
+    font-size: 4rem;
+  }
+
+  .gallery-label {
+    position: absolute;
+    bottom: 0.8rem;
+    left: 0.8rem;
+    background: white;
+    color: var(--tomato);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  /* ─── JOIN SECTION ─── */
+  .join-section {
+    background: var(--cream);
+  }
+
+  .join-card {
+    background: white;
+    border: 3px solid var(--tomato);
+    border-radius: 30px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 3rem;
+    box-shadow: 8px 8px 0 var(--tomato);
+  }
+
+  .join-card::before {
+    content: '🍅';
+    position: absolute;
+    font-size: 8rem;
+    top: -2rem;
+    right: -1rem;
+    opacity: 0.07;
+    transform: rotate(20deg);
+  }
+
+  .join-card h3 {
+    font-family: 'Gaegu', cursive;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--tomato);
+    margin-bottom: 1rem;
+  }
+
+  .join-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    font-size: 1rem;
+  }
+
+  .join-steps {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .join-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: var(--tomato);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+  }
+
+  .step-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .step-arrow {
+    font-size: 1.5rem;
+    color: var(--tomato);
+    align-self: center;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1A0A0A;
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .footer-logo {
+    font-family: 'Gaegu', cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tomato);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  footer .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--tomato); }
+
+  .footer-tomatoes {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+    background: rgba(255,248,240,0.85);
+    border-bottom: 1px solid rgba(232,55,42,0.1);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 4px 20px rgba(232,55,42,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Gaegu', cursive;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--tomato);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--tomato); }
+
+  @media (max-width: 540px) {
+    .nav-links { display: none; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── BINGO TEASER ─── */
+  .bingo-section {
+    background: var(--yellow);
+  }
+
+  .bingo-grid-preview {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    max-width: 380px;
+    margin: 2rem auto 0;
+  }
+
+  .bingo-cell {
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    padding: 0.3rem;
+    border: 2px solid rgba(232,55,42,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.2;
+  }
+
+  .bingo-cell:hover, .bingo-cell.checked {
+    background: var(--tomato);
+    color: white;
+    border-color: var(--tomato);
+    transform: scale(1.05);
+  }
+
+  .bingo-cell.center {
+    background: var(--tomato);
+    color: white;
+    border-color: var(--tomato);
+    font-size: 1.2rem;
+  }
+
+  .bingo-msg {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-family: 'Gaegu', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tomato-dark);
+  }
+
+  /* ─── BINGO SECTION TITLE ON YELLOW ─── */
+  .bingo-section .section-label { color: var(--tomato-dark); }
+  .bingo-section .section-title { color: var(--tomato-dark); }
+
+</style>
+</head>
+<body>
+
+<!-- Floating background tomatoes -->
+<div class="float-tomatoes">
+  <div class="ft" style="left:5%;animation-duration:12s;animation-delay:0s;font-size:1.2rem">🍅</div>
+  <div class="ft" style="left:15%;animation-duration:16s;animation-delay:3s;">🍅</div>
+  <div class="ft" style="left:30%;animation-duration:14s;animation-delay:6s;font-size:1rem">🍅</div>
+  <div class="ft" style="left:50%;animation-duration:18s;animation-delay:1s;">🍅</div>
+  <div class="ft" style="left:65%;animation-duration:13s;animation-delay:4s;font-size:0.9rem">🍅</div>
+  <div class="ft" style="left:80%;animation-duration:15s;animation-delay:7s;">🍅</div>
+  <div class="ft" style="left:90%;animation-duration:11s;animation-delay:2s;font-size:1.3rem">🍅</div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#">🍅 취향존중구역</a>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#activities">활동</a></li>
+    <li><a href="#bingo">취향빙고</a></li>
+    <li><a href="#join">참여하기</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="big-tomato-deco"></div>
+
+  <div class="tomato-mascot">🍅</div>
+  <div class="badge">🌟 광주 취향 커뮤니티</div>
+  <h1 class="hero-title">취향존중구역</h1>
+  <p class="hero-sub">두쫀쿠 말고, 취존쿠 되자 🤭</p>
+  <p class="hero-desc">
+    영화, 음악, 그림, 산책… 뭐든 함께 즐기기 🌟<br>
+    같은 취향끼리 모이는 우리만의 공간
+  </p>
+  <div class="hero-tags">
+    <span class="tag">🎬 영화</span>
+    <span class="tag">🎵 음악</span>
+    <span class="tag">🎨 그림</span>
+    <span class="tag">🚶 산책</span>
+    <span class="tag">☕ 카페</span>
+    <span class="tag">🍜 밥약</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#join" class="btn-primary">🍅 참여하기</a>
+    <a href="#about" class="btn-secondary">더 알아보기</a>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- WAVE -->
+<div class="wave">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">✦ ABOUT</div>
+    <h2 class="section-title reveal">취존쿠가 뭔가요? 🍅</h2>
+
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="tomato-circle">🍅</div>
+      </div>
+      <div class="about-text reveal">
+        <h3>사과가 되지 말고, 도마도가 되라!</h3>
+        <p>겉만 붉고 속은 흰 사람이 되지 말고,<br>토마토처럼 겉과 속이 같은 진짜 나로 살아요.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <span class="point-icon">🍅</span>
+            <span>광주에서 취향 맞는 친구들을 만나는 공간이에요</span>
+          </div>
+          <div class="about-point">
+            <span class="point-icon">🌟</span>
+            <span>혼자 하기 아쉬운 것들, 함께 해요</span>
+          </div>
+          <div class="about-point">
+            <span class="point-icon">🎯</span>
+            <span>매칭된 팀과 취향빙고를 채워나가요</span>
+          </div>
+          <div class="about-point">
+            <span class="point-icon">💛</span>
+            <span>1기부터 함께한 소중한 추억들이 쌓이고 있어요</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave" style="background:white;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,0 C360,60 1080,0 1440,60 L1440,60 L0,60 Z" fill="#FFF0E0"/>
+  </svg>
+</div>
+
+<!-- ACTIVITIES -->
+<section class="activities-section" id="activities">
+  <div class="section-inner">
+    <div class="section-label reveal">✦ ACTIVITIES</div>
+    <h2 class="section-title reveal">어떤 활동을 해요? 🎉</h2>
+    <p class="reveal" style="color:var(--muted);line-height:1.8;">뭐든 함께하면 더 재미있잖아요. 취존쿠와 함께 다양한 취미활동을 즐겨요!</p>
+
+    <div class="activity-cards">
+      <div class="activity-card reveal">
+        <span class="activity-icon">☕</span>
+        <h4>카페 투어</h4>
+        <p>광주의 감성 카페들을 함께 탐방해요</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-icon">🎬</span>
+        <h4>영화 모임</h4>
+        <p>영화 보고 함께 이야기 나눠요</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-icon">🎨</span>
+        <h4>원데이 클래스</h4>
+        <p>다양한 취미 원데이 클래스 도전!</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-icon">🍜</span>
+        <h4>맛집 탐방</h4>
+        <p>맛있는 거 먹고 사진도 같이 찍어요</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-icon">🚶</span>
+        <h4>산책 & 외출</h4>
+        <p>광주 곳곳을 함께 거닐어요</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-icon">🎵</span>
+        <h4>음악 & 기타</h4>
+        <p>음악, 그림 등 다양한 취향 공유</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave" style="background:#FFF0E0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,60 C360,0 1080,60 1440,0 L1440,60 L0,60 Z" fill="#E8372A"/>
+  </svg>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="section-inner">
+    <div class="section-label reveal">✦ BENEFITS</div>
+    <h2 class="section-title reveal">참여하면 뭐가 좋아요? 🎁</h2>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🎟️</span>
+        <h4>원데이 클래스 or 영화티켓</h4>
+        <p>활동 참여 시 원데이 클래스 1회 또는 영화티켓을 제공해요</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🎯</span>
+        <h4>취향 빙고 굿즈</h4>
+        <p>취향 빙고 달성 시 귀여운 굿즈를 드려요!</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">💬</span>
+        <h4>자유로운 대화</h4>
+        <p>활동 후 편안하게 자유 대화 시간을 가져요</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🍅</span>
+        <h4>취향 맞는 친구</h4>
+        <p>나와 비슷한 취향의 새로운 친구를 만날 수 있어요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave" style="background:#E8372A;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,0 C360,60 1080,0 1440,60 L1440,60 L0,60 Z" fill="#FFD966"/>
+  </svg>
+</div>
+
+<!-- BINGO TEASER -->
+<section class="bingo-section" id="bingo">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label reveal">✦ BINGO</div>
+    <h2 class="section-title reveal">취향 빙고 채우기 🎯</h2>
+    <p class="reveal" style="color:var(--tomato-dark);line-height:1.8;max-width:400px;margin:0 auto;">
+      매칭된 팀과 함께 취향 빙고를 채워요!<br>빙고 달성 시 귀여운 굿즈가 ✨
+    </p>
+
+    <div class="bingo-grid-preview reveal" id="bingo-grid">
+      <!-- filled by JS -->
+    </div>
+    <div class="bingo-msg reveal" id="bingo-msg">칸을 눌러서 빙고를 채워봐요! 🍅</div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave" style="background:#FFD966;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- GALLERY MEMORIES -->
+<section class="gallery-section" id="memories">
+  <div class="section-inner">
+    <div class="section-label reveal">✦ MEMORIES</div>
+    <h2 class="section-title reveal">1기와 함께한 추억들 📸</h2>
+    <p class="reveal" style="color:var(--muted);line-height:1.8;">맛있는 것도 먹고, 사진도 함께 찍었어요 🍅</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">🍛🍤</span>
+        <span class="gallery-label">맛집 탐방</span>
+        <div class="overlay"><span>맛있는 거 먹기 🍜</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">🥂</span>
+        <span class="gallery-label">건배!</span>
+        <div class="overlay"><span>건배 🥂</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">🥞</span>
+        <span class="gallery-label">디저트 필수</span>
+        <div class="overlay"><span>디저트는 필수 ㅎㅎ</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">☕</span>
+        <span class="gallery-label">카페 모임</span>
+        <div class="overlay"><span>카페 gathering ☕</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">🎉</span>
+        <span class="gallery-label">회고 모임</span>
+        <div class="overlay"><span>더 나은 2026년을 위해</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <span class="gallery-emoji">🍅💛</span>
+        <span class="gallery-label">취존쿠!</span>
+        <div class="overlay"><span>취향존중구역 🍅</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave" style="background:white;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,60 C480,0 960,60 1440,0 L1440,60 L0,60 Z" fill="#FFF8F0"/>
+  </svg>
+</div>
+
+<!-- JOIN -->
+<section class="join-section" id="join">
+  <div class="section-inner">
+    <div class="section-label reveal" style="text-align:center">✦ JOIN US</div>
+    <h2 class="section-title reveal" style="text-align:center">같이 취향 빙고 채우자! 🍅</h2>
+
+    <div class="join-card reveal">
+      <h3>지금 모집 중이에요! 🙌</h3>
+      <p>심심한 주말에 집에만 있을 거면,<br>이게 훨씬 남는 시간 아닐까요? 🍅</p>
+
+      <div class="join-steps">
+        <div class="join-step">
+          <div class="step-num">1</div>
+          <div class="step-label">인스타 팔로우</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="join-step">
+          <div class="step-num">2</div>
+          <div class="step-label">DM 문의</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="join-step">
+          <div class="step-num">3</div>
+          <div class="step-label">신청 완료!</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="join-step">
+          <div class="step-num">🍅</div>
+          <div class="step-label">취존쿠 시작</div>
+        </div>
+      </div>
+
+      <a href="https://www.instagram.com/chwijon_zone_gj" target="_blank" class="btn-primary">
+        📱 인스타그램 바로가기
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🍅 취향존중구역</div>
+  <p>광주 취향 커뮤니티 · Gwangju, Korea</p>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/chwijon_zone_gj" target="_blank">Instagram</a>
+    <a href="#">DM 문의</a>
+  </div>
+  <p style="font-size:0.78rem;opacity:0.5;">취향존중구역에 참여할 다음 토마토를 기다립니다 @_@</p>
+  <div class="footer-tomatoes">🍅🍅🍅🍅🍅</div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Bingo grid
+const bingoItems = [
+  '카페 탐방', '영화 보기', '원데이\n클래스', '맛집 가기', '산책',
+  '음악 공유', '그림 그리기', '취향 빙고', '🍅', '새 친구',
+  '건배!', '디저트', '🍅', '독서', '요리',
+  '전시회', '공연', '사진 찍기', '🍅', '드라이브',
+  '보드게임', '취미\n클래스', '한강 피크닉', '야경 보기', '추억 쌓기'
+];
+
+const grid = document.getElementById('bingo-grid');
+const msg = document.getElementById('bingo-msg');
+let checked = new Set();
+
+bingoItems.forEach((item, i) => {
+  const cell = document.createElement('div');
+  cell.className = 'bingo-cell' + (item === '🍅' ? ' center' : '');
+  cell.textContent = item;
+  cell.addEventListener('click', () => {
+    if (item === '🍅') return;
+    cell.classList.toggle('checked');
+    if (cell.classList.contains('checked')) {
+      checked.add(i);
+    } else {
+      checked.delete(i);
+    }
+    updateBingoMsg();
+  });
+  grid.appendChild(cell);
+});
+
+function updateBingoMsg() {
+  const count = checked.size;
+  if (count === 0) msg.textContent = '칸을 눌러서 빙고를 채워봐요! 🍅';
+  else if (count < 5) msg.textContent = `${count}개 채웠어요! 더 채워봐요 🍅`;
+  else if (count < 10) msg.textContent = `와! ${count}개나 채웠어요! 🎉`;
+  else if (count < 15) msg.textContent = `대박! 빙고 달성이 눈앞이에요! 🏆`;
+  else msg.textContent = `축하해요! 굿즈 받으러 DM 해요! 🍅✨`;
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
